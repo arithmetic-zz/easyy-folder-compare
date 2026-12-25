@@ -1,5 +1,11 @@
 # Easyy Folder Compare
 
+[![CI](https://github.com/arithmetic-zz/easyy-folder-compare/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arithmetic-zz/easyy-folder-compare/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/arithmetic-zz/easyy-folder-compare/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/arithmetic-zz/easyy-folder-compare/actions/workflows/codeql.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-18794e)](LICENSE)
+![macOS](https://img.shields.io/badge/platform-macOS-24292f)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3261ed)
+
 Compare two folders on macOS, inspect differences in a collapsible tree, and copy selected files from source to destination. The interface runs locally in your browser and supports English and German.
 
 ![Comparison tree showing file status and sizes in two sample folders](docs/screenshots/comparison.jpg)
@@ -31,6 +37,8 @@ Scans skip symbolic links, empty folders and trash directories. You can customiz
 | [![Choose two sample folders](docs/screenshots/setup.jpg)](docs/screenshots/setup.jpg) | [![File types, size distribution and largest files](docs/screenshots/dashboard.jpg)](docs/screenshots/dashboard.jpg) |
 
 All screenshots use fictional data.
+
+[Release notes](CHANGELOG.md) · [Report a vulnerability privately](SECURITY.md)
 
 ## Contributing
 

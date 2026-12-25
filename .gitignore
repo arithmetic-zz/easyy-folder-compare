@@ -43,3 +43,11 @@ __pycache__/
 .venv/
 .pytest_cache/
 node_modules/
+
+# Local packaging artifacts and signing material
+/dist/
+/build/
+*.dmg
+*.p8
+*.mobileprovision
+*.keychain*
