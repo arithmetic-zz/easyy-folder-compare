@@ -2,6 +2,8 @@
 
 Compare two folders on macOS, inspect differences in a collapsible tree, and copy selected files from source to destination. The interface runs locally in your browser and supports English and German.
 
+![Comparison tree showing file status and sizes in two sample folders](docs/screenshots/comparison.jpg)
+
 ## Quick start
 
 Requires macOS and Python 3.11 or later. No third-party packages or build step are needed.
@@ -23,6 +25,12 @@ Choose folders in the setup assistant or set `SRC` and `DST` in the ignored `.en
 - **Copy** selected files or folders and verify the destination with SHA-256. Scans are read-only. Overwriting existing files requires confirmation.
 
 Scans skip symbolic links, empty folders and trash directories. You can customize metadata exclusions and exclude individual folders from the tree.
+
+| Setup assistant | File dashboard in dark mode |
+| --- | --- |
+| [![Choose two sample folders](docs/screenshots/setup.jpg)](docs/screenshots/setup.jpg) | [![File types, size distribution and largest files](docs/screenshots/dashboard.jpg)](docs/screenshots/dashboard.jpg) |
+
+All screenshots use fictional data.
 
 ## Contributing
 
