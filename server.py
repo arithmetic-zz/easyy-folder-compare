@@ -14,13 +14,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+CONFIG_PATH = ROOT / ".env.local"
 PORT = 8765
 HOST = f"127.0.0.1:{PORT}"
 EXCLUDES = [".DS_Store", "._*", "Icon\r", ".localized", "~$*"]
 
 def defaults():
     paths = {}
-    for line in (ROOT / ".env.local").read_text().splitlines():
+    for line in CONFIG_PATH.read_text(encoding="utf-8").splitlines():
         key, _, value = line.partition("=")
         if key in ("SRC", "DST"):
             paths[key] = os.path.expandvars(value.strip().strip('"'))
@@ -205,7 +206,7 @@ def error_text(err, *, read_only=False):
 def choose():
     prompt = tr("Ordner für den Vergleich auswählen", "Choose a folder to compare")
     script = f'POSIX path of (choose folder with prompt "{prompt}")'
-    run = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=120)
+    run = subprocess.run(["/usr/bin/osascript", "-e", script], capture_output=True, text=True, timeout=120)
     if run.returncode and "-128" not in run.stderr:
         raise ValueError(run.stderr)
     return dict(path=run.stdout.rstrip("\n"))
