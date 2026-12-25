@@ -23,6 +23,8 @@ cp -n .env.example .env.local
 
 Choose folders in the setup assistant or set `SRC` and `DST` in the ignored `.env.local` file. Keep the terminal open while using [the local app](http://127.0.0.1:8765/). Press **Ctrl+C** to stop it.
 
+On Apple Silicon, you can also [build a standalone macOS app and DMG](packaging/README.md). The app bundles Python and opens from Finder. Version 1.0.0 ships as source code.
+
 ## What you can do
 
 - **Compare** by relative path and size, or enable SHA-256 to detect changes in equal-sized files. Reading cloud files may trigger downloads.
