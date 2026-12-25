@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Easyy Folder Compare</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script defer src="language.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="dashboard-data.js"></script>
+    <script defer src="dashboard.js"></script>
+    <script defer src="help.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#results">Zu den Ergebnissen</a>
+    <header>
+      <nav>
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#3261ed" />
+          <path fill="#aecbff" d="M7 11q0-2 2-2h8l4 4h9q3 0 3 3v12H7z" />
+          <path fill="white" d="M7 17h26v11q0 3-3 3H10q-3 0-3-3z" />
+          <path
+            stroke="#3261ed"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14 22h12l-3-3m3 7H14l3 3"
+          />
+        </svg>
+        <h1>Easyy Folder Compare</h1>
+        <span class="space"></span>
+        <span class="safe"><i data-icon="shield"></i>Vergleich nur lesend</span>
+        <a id="helpLink" href="#help" aria-label="Hilfe" title="Hilfe"
+          ><i data-icon="help"></i><span>Hilfe</span></a
+        >
+        <select id="language" aria-label="Sprache">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+        <button
+          id="theme"
+          aria-label="Dark Mode umschalten"
+          title="Farbschema wechseln"
+        >
+          <i data-icon="moon"></i>
+        </button>
+      </nav>
+    </header>
+    <main id="compare" data-step="folders">
+      <form class="panel" id="setup">
+        <div class="guide guide-top">
+          <div class="step-marker">
+            <span class="step-one">Schritt 1 von 2</span
+            ><span class="step-two">Schritt 2 von 2</span
+            ><span class="step-track" aria-hidden="true"></span>
+          </div>
+          <button type="button" id="skip">Überspringen</button>
+        </div>
+        <div class="guide guide-intro">
+          <div id="art"></div>
+          <h2 tabindex="-1" id="guideTitle">
+            <span class="step-one">Welche Ordner möchtest du vergleichen?</span
+            ><span class="step-two">Wie möchtest du vergleichen?</span>
+          </h2>
+          <p class="step-one">
+            Prüfe die Pfade oder wähle zwei Ordner auf deinem Mac.
+          </p>
+          <p class="step-two">
+            Beide Methoden prüfen alle Unterordner. Der Vergleich ändert keine
+            Dateien.
+          </p>
+        </div>
+        <div class="folders">
+          <div>
+            <label for="SRC">Quelle</label>
+            <div class="field">
+              <i class="folder"></i
+              ><input
+                id="SRC"
+                name="SRC"
+                autocomplete="off"
+                required
+                placeholder="/Pfad/zur/Quelle"
+                spellcheck="false"
+              /><button
+                type="button"
+                data-pick="SRC"
+                title="Quellordner auswählen"
+                aria-label="Quellordner auswählen"
+              >
+                <i data-icon="open"></i><span class="guide">Auswählen</span>
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="swap"
+            title="Quelle und Ziel tauschen"
+            aria-label="Quelle und Ziel tauschen"
+          >
+            <i data-icon="swap"></i>
+          </button>
+          <div>
+            <label for="DST">Ziel</label>
+            <div class="field">
+              <i class="folder turquoise"></i
+              ><input
+                id="DST"
+                name="DST"
+                autocomplete="off"
+                required
+                placeholder="/Pfad/zum/Ziel"
+                spellcheck="false"
+              /><button
+                type="button"
+                data-pick="DST"
+                title="Zielordner auswählen"
+                aria-label="Zielordner auswählen"
+              >
+                <i data-icon="open"></i><span class="guide">Auswählen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="guide step-one guide-next">
+          <span><i data-icon="shield"></i>Nur Lesezugriff</span>
+          <button type="button" id="continue" class="primary" disabled>
+            Weiter<i data-icon="arrow"></i>
+          </button>
+        </div>
+        <div class="controls">
+          <div class="segment">
+            <button type="button" id="size" aria-pressed="true">
+              <i data-icon="file"></i
+              ><span
+                >Dateigröße<small class="guide"
+                  >Schneller Überblick. Gleich große Dateien gelten als
+                  identisch, auch wenn ihr Inhalt abweicht.</small
+                ></span
+              ></button
+            ><button type="button" id="hash" aria-pressed="false">
+              <i data-icon="hash"></i
+              ><span
+                >SHA-256<small class="guide"
+                  >Prüft bei gleicher Größe auch den Inhalt. Das dauert länger
+                  und kann Cloud-Dateien herunterladen.</small
+                ></span
+              >
+            </button>
+          </div>
+          <button type="button" id="rules">
+            <i data-icon="filter"></i>Ausschlüsse <span id="count">5</span>
+          </button>
+          <button class="guide" id="back" type="button">
+            <i data-icon="arrow"></i>Zurück
+          </button>
+          <button id="openDash" type="button" hidden>
+            <i data-icon="chart"></i>Dashboard
+          </button>
+          <button class="primary" id="start" disabled>
+            <i data-icon="play"></i>Vergleich starten
+          </button>
+        </div>
+        <p id="warning" hidden>
+          SHA-256 liest gleich große Dateipaare vollständig. Nextcloud kann
+          dabei Dateien herunterladen.
+        </p>
+        <div id="progress" hidden>
+          <progress aria-label="Vergleichsfortschritt"></progress>
+          <div id="phase"></div>
+        </div>
+        <div id="singleDash" class="step-one">
+          <strong><i data-icon="chart"></i>Dashboard</strong>
+          <button type="button" data-analyze="source">
+            Quelle analysieren
+          </button>
+          <button type="button" data-analyze="destination">
+            Ziel analysieren
+          </button>
+        </div>
+      </form>
+      <section id="analytics" hidden aria-labelledby="analyticsTitle">
+        <div class="dash-nav">
+          <button id="exitDash"><i data-icon="arrow"></i>Zurück</button>
+          <button id="refreshDash" hidden>
+            <i data-icon="reset"></i>Neu einlesen
+          </button>
+        </div>
+        <div class="dash-top">
+          <h2 tabindex="-1" id="analyticsTitle">Datei-Dashboard</h2>
+          <div class="dash-options">
+            <label id="scopeLabel" hidden
+              ><input type="checkbox" id="dashScope" />Nur Filtertreffer</label
+            >
+            <div class="dash-switch" role="group" aria-label="Datenquelle">
+              <button data-side="source">Quelle</button>
+              <button data-side="destination">Ziel</button>
+              <button data-side="both">Beide</button>
+            </div>
+          </div>
+        </div>
+        <div id="dashPath"></div>
+        <div class="panel dash-loading" hidden>
+          <strong>Ordner wird eingelesen …</strong>
+          <progress aria-label="Fortschritt"></progress>
+          <p role="status"></p>
+        </div>
+        <p id="dashError" hidden role="alert"></p>
+        <div id="dashContent" hidden>
+          <div id="dashMetrics" class="panel"></div>
+          <div id="dashEmpty" hidden class="panel">
+            Keine Dateien in dieser Auswahl.
+          </div>
+          <div class="dash-grid">
+            <section id="typeChart" class="panel plot">
+              <div class="plot-title">
+                <h3>Dateitypen</h3>
+                <div class="dash-switch" role="group" aria-label="Darstellung">
+                  <button data-metric="count">Anzahl</button
+                  ><button data-metric="bytes">Größe</button>
+                </div>
+              </div>
+              <div class="ring-layout">
+                <div id="ring"></div>
+                <div id="legend"></div>
+              </div>
+              <button id="allTypes">Alle Dateitypen anzeigen</button>
+            </section>
+            <section class="panel plot" id="sizeChart">
+              <h3>Verteilung der Dateigrößen</h3>
+              <p>Dateien je Größenklasse</p>
+              <div id="sizeBars"></div>
+            </section>
+            <section class="panel plot" id="folderChart">
+              <h3>Speicher nach Ordner</h3>
+              <p>Oberste Ebene inklusive Unterordner</p>
+              <div id="folderBars"></div>
+            </section>
+            <section class="panel plot" id="bigChart">
+              <h3>Größte Dateien</h3>
+              <p>Bis zu zehn Dateien nach Größe</p>
+              <div id="bigFiles"></div>
+            </section>
+            <section class="panel plot">
+              <h3>Dateien nach Ordnertiefe</h3>
+              <p>Anzahl je Ebene ab dem gewählten Ordner</p>
+              <div id="depthBars"></div>
+            </section>
+            <section class="panel plot">
+              <h3>Speicheranteil der größten Dateien</h3>
+              <p>Je Gruppe auf ganze Dateien aufgerundet</p>
+              <div id="concentrationBars"></div>
+            </section>
+            <section class="panel plot" id="typeDetails" tabindex="-1">
+              <div class="plot-title">
+                <h3>Häufigkeit nach Dateityp</h3>
+                <input
+                  id="findType"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Endung suchen …"
+                  aria-label="Endung suchen"
+                />
+              </div>
+              <div id="typeHead">
+                <button data-sort="name">Dateityp</button>
+                <button data-sort="count">Anzahl</button>
+                <span>Anteil</span>
+                <button data-sort="bytes">Größe</button>
+              </div>
+              <div id="frequency"></div>
+              <div class="dash-pagination">
+                <span id="typeCount" role="status"></span>
+                <button id="prevTypes" aria-label="Vorherige Seite">
+                  <i data-icon="arrow"></i>
+                </button>
+                <button id="nextTypes" aria-label="Nächste Seite">
+                  <i data-icon="arrow"></i>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <p hidden id="notice" role="status"></p>
+      <p id="error" role="alert" hidden></p>
+      <section id="stats" aria-label="Nach Status filtern"></section>
+      <section class="panel results" id="results" tabindex="-1">
+        <div class="toolbar">
+          <h2>Dateien <span id="total" aria-live="polite">0</span></h2>
+          <button
+            id="differences"
+            aria-pressed="false"
+            title="Fehlende, abweichende und zusätzliche Dateien"
+          >
+            <i data-icon="different"></i>Alle Unterschiede
+          </button>
+          <button id="tree" aria-pressed="false">
+            <i data-icon="tree"></i>Baumansicht
+          </button>
+          <button id="export" disabled>
+            <i data-icon="download"></i>CSV-Export
+          </button>
+        </div>
+        <div class="filters" role="search">
+          <label class="type-filter" for="extension"
+            >Dateityp
+            <select id="extension" aria-label="Dateityp"></select
+          ></label>
+          <label class="mode-filter" for="mode"
+            >Suchmodus
+            <select id="mode" aria-label="Suchmodus">
+              <option value="text">Text</option>
+              <option value="glob">Platzhalter</option>
+              <option value="regex">Regex</option>
+            </select></label
+          >
+          <label class="query-filter" for="search"
+            >Dateien suchen
+            <span class="search">
+              <i data-icon="search"></i
+              ><input
+                id="search"
+                name="search"
+                autocomplete="off"
+                type="search"
+                aria-label="Dateien suchen"
+                spellcheck="false"
+                aria-describedby="searchHint"
+              /> </span
+          ></label>
+          <button
+            id="clearFilters"
+            title="Filter zurücksetzen"
+            aria-label="Filter zurücksetzen"
+          >
+            <i data-icon="reset"></i><span>Zurücksetzen</span>
+          </button>
+        </div>
+        <p id="searchHint" role="status" hidden></p>
+        <div id="branches" hidden>
+          <button id="expand">Alle aufklappen</button
+          ><button id="collapse">Alle zuklappen</button>
+        </div>
+        <div id="selection" hidden>
+          <strong id="selectionCount" role="status"></strong>
+          <button id="clearSelection">Auswahl aufheben</button>
+          <button id="copySelection" class="primary">
+            <i data-icon="copy"></i>Auswahl ins Ziel kopieren
+          </button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input
+                    type="checkbox"
+                    id="selectPage"
+                    aria-label="Alle sichtbaren kopierbaren Dateien dieser Seite auswählen"
+                    title="Sichtbare Dateien dieser Seite auswählen"
+                  /><span id="fileHeading">Datei</span>
+                </th>
+                <th>Status</th>
+                <th>Quelle</th>
+                <th>Ziel</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="empty">
+          <svg viewBox="0 0 220 92" width="202" aria-hidden="true">
+            <defs>
+              <linearGradient id="blue" x2="0" y2="1">
+                <stop stop-color="#93c5ff" />
+                <stop offset="1" stop-color="#4786fa" />
+              </linearGradient>
+              <linearGradient id="mint" x2="0" y2="1">
+                <stop stop-color="#80e4dd" />
+                <stop offset="1" stop-color="#22b5b4" />
+              </linearGradient>
+              <g id="folder">
+                <path
+                  fill="currentColor"
+                  d="M0 8Q0 1 7 1H24L32 9H62Q68 9 68 15V49Q68 57 60 57H7Q0 57 0 50Z"
+                />
+                <rect
+                  x="5"
+                  y="13"
+                  width="58"
+                  height="34"
+                  rx="4"
+                  fill="#eff7ff"
+                />
+                <path
+                  d="M0 24Q0 18 7 18H62Q68 18 68 24V50Q68 57 61 57H7Q0 57 0 50Z"
+                />
+              </g>
+            </defs>
+            <path
+              stroke="#91a7ca"
+              stroke-width="2"
+              stroke-dasharray="3 5"
+              d="M70 45H150"
+            />
+            <use
+              href="#folder"
+              color="#3369db"
+              fill="url(#blue)"
+              transform="translate(13 20) rotate(-7 34 29)"
+            />
+            <use
+              href="#folder"
+              color="#15969e"
+              fill="url(#mint)"
+              transform="translate(139 20) rotate(7 34 29)"
+            />
+            <circle
+              cx="110"
+              cy="45"
+              r="20"
+              fill="var(--card)"
+              stroke="var(--border)"
+            />
+            <path
+              d="M100 41h19l-5-5m6 13h-19l5 5"
+              fill="none"
+              stroke="#6483bd"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h3>Bereit zum Vergleich</h3>
+          <div id="message" role="status">
+            Starte den Vergleich, um alle Dateien und Unterordner zu prüfen.
+          </div>
+        </div>
+        <footer hidden>
+          <span id="summary"></span
+          ><button id="prev" aria-label="Vorherige Seite">‹</button
+          ><span id="page"></span
+          ><button id="next" aria-label="Nächste Seite">›</button>
+        </footer>
+      </section>
+    </main>
+    <main id="help" hidden tabindex="-1"></main>
+
+    <dialog id="settings">
+      <h2>Ausschlüsse</h2>
+      <p>
+        Die Auswahl gilt in beiden Ordnern und allen Unterordnern. Die
+        Papierkörbe .Trash und .Trashes werden immer übersprungen.
+      </p>
+      <label
+        ><input type="checkbox" value=".DS_Store" checked />.DS_Store und
+        nummerierte Kopien</label
+      ><label
+        ><input type="checkbox" value="._*" checked />._* (AppleDouble)</label
+      ><label
+        ><input type="checkbox" value="Icon&#13;" checked />Icon\r
+        (Ordnersymbole)</label
+      >
+      <label
+        ><input type="checkbox" value=".localized" checked />.localized</label
+      >
+      <label
+        ><input type="checkbox" value="~$*" checked />~$* (temporäre
+        Office-Dateien)</label
+      >
+      <section id="custom" hidden>
+        <h3>Ausgeschlossene Ordner</h3>
+        <div id="ignored"></div>
+      </section>
+      <button id="close" class="primary">Fertig</button>
+    </dialog>
+    <section hidden id="copy" aria-labelledby="copyTitle">
+      <h2 id="copyTitle">Ins Ziel kopieren</h2>
+      <p id="location"></p>
+      <p id="copyInfo"></p>
+      <section id="plan" hidden>
+        <label id="overwrite"
+          ><input type="checkbox" id="replace" />Vorhandene Dateien
+          ersetzen</label
+        >
+        <div id="items"></div>
+        <p id="amount"></p>
+      </section>
+      <progress
+        id="copyProgress"
+        hidden
+        aria-label="Kopierfortschritt"
+      ></progress>
+      <div class="copy-controls">
+        <button id="cancelCopy">Abbrechen</button
+        ><button class="primary" id="confirmCopy" disabled>Kopieren</button>
+      </div>
+    </section>
+  </body>
+</html>

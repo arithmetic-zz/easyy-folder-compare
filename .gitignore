@@ -1,0 +1,45 @@
+# Personal configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Browser captures and exported comparisons
+.playwright-mcp/
+.playwright/
+test-results/
+playwright-report/
+docs/ui/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.csv
+*.log
+
+# macOS, editors and local tooling
+.DS_Store*
+._*
+.Trash/
+.Trashes/
+.localized
+~$*
+.vscode/
+.idea/
+.codex/
+.agents/
+*.swp
+*.bak
+*.bundle
+/.foldercompare-git/
+
+# Generated dependencies and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
